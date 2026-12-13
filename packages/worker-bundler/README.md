@@ -804,6 +804,19 @@ const errors = languageService.getSemanticDiagnostics("src/index.ts");
 // => []
 ```
 
+### With preloaded TypeScript libraries
+
+`createTypescriptLanguageService` fetches TypeScript's `lib.*.d.ts` files from the npm registry each time it runs. To start without that request, such as where the Worker has no outbound access, pass the library files yourself, keyed by file name (`lib.es2024.d.ts`):
+
+```ts
+const { languageService } = await createTypescriptLanguageService({
+  fileSystem,
+  libFiles: preloadedLibFiles
+});
+```
+
+Include every library the `lib` option names and every library those reference through `/// <reference lib="…" />`. The `lib/lib.*.d.ts` files of the `typescript` package hold the full set.
+
 ### With `installDependencies`
 
 Install type packages into the filesystem before creating the language service to get full type coverage:
